@@ -1,0 +1,79 @@
+import java.util.Scanner;
+
+public class ThrowsDemo {
+    public void getKey() {
+        Scanner myScanner = new Scanner(System.in);
+        String key = myScanner.next();
+        printDetails(key);
+    }
+    public void printDetails(String key) {
+        try {
+            String message = getDetails(key);
+            System.out.println(message);
+        } catch (Exception e) {
+            throw e;                     // ⚠️ проброс checked-исключения
+        }
+    }
+    private String getDetails(String key) {
+        if (key.equals("")) {
+            throw new Exception("Key set to empty string");
+        }
+        return "data for " + key;
+    }
+}
+import java.util.Scanner;
+
+public class ThrowsDemo {
+    public void getKey() throws Exception {          // пробрасываем дальше
+        Scanner myScanner = new Scanner(System.in);
+        String key = myScanner.next();
+        printDetails(key);
+    }
+    public void printDetails(String key) throws Exception {   // объявляем
+        try {
+            String message = getDetails(key);
+            System.out.println(message);
+        } catch (Exception e) {
+            throw e;                                  // теперь компилируется
+        }
+    }
+    private String getDetails(String key) throws Exception {
+        if (key.equals("")) {
+            throw new Exception("Key set to empty string");
+        }
+        return "data for " + key;
+    }
+    public static void main(String[] args) {
+        try {
+            new ThrowsDemo().getKey();
+        } catch (Exception e) {
+            System.out.println("Caught in main: " + e.getMessage());
+        }
+    }
+}
+import java.util.Scanner;
+
+public class ThrowsDemo {
+    public void getKey() {
+        Scanner myScanner = new Scanner(System.in);
+        String key = myScanner.next();
+        try {
+            printDetails(key);
+        } catch (Exception e) {
+            System.out.println("Caught in getKey: " + e.getMessage());
+        }
+    }
+    public void printDetails(String key) throws Exception {
+        String message = getDetails(key);       // без try-catch, просто проброс
+        System.out.println(message);
+    }
+    private String getDetails(String key) throws Exception {
+        if (key.equals("")) {
+            throw new Exception("Key set to empty string");
+        }
+        return "data for " + key;
+    }
+    public static void main(String[] args) {
+        new ThrowsDemo().getKey();
+    }
+}
