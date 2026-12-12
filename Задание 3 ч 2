@@ -1,13 +1,21 @@
-public class Exception1 {
+import java.util.Scanner;
+
+public class Exception3 {
     public void exceptionDemo() {
+        Scanner myScanner = new Scanner(System.in);
+        System.out.print("Enter an integer ");
+        String intString = myScanner.next();
         try {
-            System.out.println(2 / 0);
-        } catch (ArithmeticException e) {
-            System.out.println("Attempted division by zero");
+            int i = Integer.parseInt(intString);
+            System.out.println(2 / i);
+        } catch (Exception e) {                 // общий перехват — СТАВИМ ПЕРВЫМ
+            System.out.println("Caught generic exception: " + e.getClass().getSimpleName());
         }
+        // до этих catch управление уже не дойдёт:
+        // catch (NumberFormatException e) { ... }
+        // catch (ArithmeticException e) { ... }
     }
     public static void main(String[] args) {
-        new Exception1().exceptionDemo();
+        new Exception3().exceptionDemo();
     }
 }
-##Attempted division by zero
