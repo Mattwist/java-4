@@ -1,0 +1,14 @@
+import java.util.Scanner;
+
+public class Task12 {
+    static Scanner sc = new Scanner(System.in);
+    public static void printOdd() {
+        int x = sc.nextInt();
+        if (x == 0) return;             // базовый случай — конец
+        if (x % 2 != 0) System.out.print(x + " ");
+        printOdd();                     // шаг
+    }
+    public static void main(String[] args) {
+        printOdd();
+    }
+}
