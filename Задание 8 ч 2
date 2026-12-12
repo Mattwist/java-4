@@ -1,0 +1,33 @@
+import java.util.Scanner;
+
+public class ThrowsDemo {
+    public void getKey() {
+        Scanner myScanner = new Scanner(System.in);
+        boolean success = false;
+        while (!success) {
+            System.out.print("Enter key: ");
+            String key = myScanner.next();
+            try {
+                printDetails(key);
+                success = true;                  // успех — выходим из цикла
+            } catch (Exception e) {
+                System.out.println("Error: " + e.getMessage() + ". Try again.");
+                // success остаётся false — цикл повторится
+            }
+        }
+        myScanner.close();
+    }
+    public void printDetails(String key) throws Exception {
+        String message = getDetails(key);
+        System.out.println(message);
+    }
+    private String getDetails(String key) throws Exception {
+        if (key.equals("")) {
+            throw new Exception("Key set to empty string");
+        }
+        return "data for " + key;
+    }
+    public static void main(String[] args) {
+        new ThrowsDemo().getKey();
+    }
+}
