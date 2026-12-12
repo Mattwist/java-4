@@ -1,0 +1,14 @@
+import java.util.Scanner;
+
+public class Task13 {
+    static Scanner sc = new Scanner(System.in);
+    public static void printOddPositions(int pos) {
+        int x = sc.nextInt();
+        if (x == 0) return;                 // базовый случай
+        if (pos % 2 == 1) System.out.print(x + " ");
+        printOddPositions(pos + 1);         // шаг
+    }
+    public static void main(String[] args) {
+        printOddPositions(1);
+    }
+}
