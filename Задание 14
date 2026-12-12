@@ -1,0 +1,13 @@
+public class Task14 {
+    public static void printLeftToRight(int n) {
+        if (n < 10) {                   // базовый случай
+            System.out.print(n + " ");
+            return;
+        }
+        printLeftToRight(n / 10);       // шаг: сначала старшие цифры
+        System.out.print(n % 10 + " ");
+    }
+    public static void main(String[] args) {
+        printLeftToRight(12345);        // 1 2 3 4 5
+    }
+}
